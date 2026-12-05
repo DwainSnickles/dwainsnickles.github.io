@@ -1,6 +1,93 @@
 {
   "updated": "2026-11-28",
   "repos": {
+    "WizardControl": {
+      "eyebrow": "UI components \u00b7 .NET 10",
+      "tagline": "An L-shaped image surface for Windows Forms, with handles you drag and art it generates itself.",
+      "summary": [
+        "ImageBox is a single control shaped like an L: a top arm and a side arm meeting at a rounded corner. One source image is clipped to the whole shape rather than split between the two arms, so it runs unbroken through the intersection and stops at every rounded corner.",
+        "Every dimension that matters is a property, not something baked into a layout: the top height, the side width and the four corner radii. Each one also has a lettered handle on the surface, so the shape can be dragged into place instead of typed into a grid.",
+        "Both what it paints and how it paints it come from the same control. It shows either the loaded picture, framed by zoom and pan, or colour art generated from a palette and per-colour weights with a seed \u2014 and either way brightness, contrast, saturation, sharpness and blur can be changed without touching the file."
+      ],
+      "highlights": [
+        {
+          "title": "An L that stays one shape",
+          "text": "The image is clipped to the whole L, not to two rectangles, so nothing breaks at the intersection and each rounded corner is respected."
+        },
+        {
+          "title": "Handles instead of a property grid",
+          "text": "A\u2013H move the arms and radii directly on the surface; the drag runs the same code as the designer's Edit Shape\u2026 verb, so the control behaves the same in both places."
+        },
+        {
+          "title": "Generated colour art",
+          "text": "Palette, per-colour weights and a seed produce images inside the control, which then filters them \u2014 no external image tool is involved."
+        },
+        {
+          "title": "A gallery host you can drop",
+          "text": "WizardControlsHost builds its own three-panel layout in code \u2014 surface, editor stack, PropertyGrid \u2014 so the whole thing drops on a form without serialising children into it."
+        },
+        {
+          "title": "A designer that still works",
+          "text": "The control paints its own handles at runtime, and the designer gets an Edit Shape\u2026 verb that writes back through the change service, so edits stay undoable and serialisable."
+        }
+      ],
+      "facts": [
+        {
+          "label": "Platform",
+          "value": "Windows 10/11 \u00b7 .NET 10"
+        },
+        {
+          "label": "Build",
+          "value": ".NET 10 \u00b7 WinForms"
+        },
+        {
+          "label": "Package",
+          "value": "WizardControls.WinForms"
+        },
+        {
+          "label": "Controls",
+          "value": "ImageBox \u00b7 WizardControlsHost \u00b7 ColorsEditor \u00b7 TechTrackBar"
+        }
+      ],
+      "quickstart": [
+        {
+          "label": "Install the package",
+          "code": "dotnet add package WizardControls.WinForms",
+          "note": "The package is built and versioned but not on nuget.org yet \u2014 add its folder as a local source until it is published."
+        },
+        {
+          "label": "Drop the gallery on a form",
+          "code": "var host = new WizardControlsHost { Dock = DockStyle.Fill };\nControls.Add(host);",
+          "note": "It lays out its own surface, editors and PropertyGrid, so there are no designer children to wire up."
+        },
+        {
+          "label": "Shape the surface in code",
+          "code": "var box = new ImageBox { TopHeight = 140, SideWidth = 180, ShowHandles = true };",
+          "note": "TopHeight, SideWidth and the four radii are the shape; ShowHandles offers the two whole-control size handles."
+        },
+        {
+          "label": "Build the package from source",
+          "code": "git clone https://github.com/DwainSnickles/WizardControl\ncd WizardControl\ndotnet pack WizardControl.csproj -c Release -o artifacts",
+          "note": "The project is a class library that packs the control assembly, a README and the MIT license; bump <Version> before each push."
+        }
+      ],
+      "requirements": [
+        "Windows 10 or 11",
+        ".NET 10 SDK, targeting net10.0-windows",
+        "Windows Forms \u2014 no third-party packages"
+      ],
+      "shotsNote": "No screenshots are published yet: build the repository and run its design form to see the surface, the handles and the editor panels.",
+      "links": [
+        {
+          "label": "Repository",
+          "url": "https://github.com/DwainSnickles/WizardControl"
+        },
+        {
+          "label": "Build and pack instructions",
+          "url": "https://github.com/DwainSnickles/WizardControl#building"
+        }
+      ]
+    },
     "Floating-Toolbar": {
       "eyebrow": "UI components \u00b7 Windows launcher",
       "tagline": "A 52-pixel launcher bar that floats above everything: groups that drop down, icons that stay put, and files you can drag straight onto it.",

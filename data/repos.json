@@ -1,8 +1,8 @@
 {
   "owner": "DwainSnickles",
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "totals": {
-    "repos": 40,
+    "repos": 41,
     "stars": 18,
     "forks": 7,
     "languages": 4
@@ -34,6 +34,31 @@
       "featuredRank": 0
     },
     {
+      "name": "WizardControl",
+      "title": "Wizard Controls",
+      "description": "L-shaped ImageBox surface for WinForms with lettered drag handles, generated colour art, source-image filters, and the gallery host plus editor panels that drive them. Packaged as WizardControls.WinForms.",
+      "language": "C#",
+      "category": "ui",
+      "categoryLabel": "UI components",
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "nuget": false,
+      "topics": [
+        "csharp",
+        "custom-controls",
+        "design-surface",
+        "dotnet10",
+        "image-editing",
+        "winforms"
+      ],
+      "updated": "2026-12-05",
+      "homepage": null,
+      "url": "https://github.com/DwainSnickles/WizardControl",
+      "featured": true,
+      "featuredRank": 1
+    },
+    {
       "name": "GraphicsWorkshop",
       "title": "Graphics Workshop",
       "description": "Work-in-progress WinForms graphics workstation: edit graphics, place the objects on a design surface and rotate them in place.",
@@ -56,7 +81,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/GraphicsWorkshop",
       "featured": true,
-      "featuredRank": 1
+      "featuredRank": 2
     },
     {
       "name": "DesignSurfaceCSharp",
@@ -81,7 +106,7 @@
       "homepage": "https://www.nuget.org/packages/GraphicsSurface/",
       "url": "https://github.com/DwainSnickles/DesignSurfaceCSharp",
       "featured": true,
-      "featuredRank": 2
+      "featuredRank": 3
     },
     {
       "name": "DesignSurface.NET",
@@ -99,7 +124,7 @@
       "homepage": "https://www.nuget.org/packages/GraphicsSurface/",
       "url": "https://github.com/DwainSnickles/DesignSurface.NET",
       "featured": true,
-      "featuredRank": 3
+      "featuredRank": 4
     },
     {
       "name": "AutoUpdater.NET.XML-Creator-master",
@@ -124,7 +149,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/AutoUpdater.NET.XML-Creator-master",
       "featured": true,
-      "featuredRank": 4
+      "featuredRank": 5
     },
     {
       "name": "MemoryOptimizerPro",
@@ -148,7 +173,7 @@
       "homepage": "https://dwainsnickles.github.io/repo/memoryoptimizerpro.html",
       "url": "https://github.com/DwainSnickles/MemoryOptimizerPro",
       "featured": true,
-      "featuredRank": 5,
+      "featuredRank": 6,
       "private": true
     },
     {
@@ -174,7 +199,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/MOTW-Cleaner",
       "featured": true,
-      "featuredRank": 6
+      "featuredRank": 7
     },
     {
       "name": "Maui-basic-VLC-Player-Tutorial",
@@ -199,7 +224,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/Maui-basic-VLC-Player-Tutorial",
       "featured": true,
-      "featuredRank": 7
+      "featuredRank": 8
     },
     {
       "name": "PCMedicSuite",
@@ -224,7 +249,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/PCMedicSuite",
       "featured": true,
-      "featuredRank": 8
+      "featuredRank": 9
     },
     {
       "name": "Floating-Toolbar",
@@ -249,7 +274,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/Floating-Toolbar",
       "featured": true,
-      "featuredRank": 9
+      "featuredRank": 10
     },
     {
       "name": "WinL-Panel",
@@ -274,7 +299,7 @@
       "homepage": null,
       "url": "https://github.com/DwainSnickles/WinL-Panel",
       "featured": true,
-      "featuredRank": 10
+      "featuredRank": 11
     },
     {
       "name": "dwainsnickles.github.io",

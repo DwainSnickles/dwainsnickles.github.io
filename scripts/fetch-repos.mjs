@@ -45,6 +45,7 @@ const PENDING = [
 /** Featured order (first is the lead card). */
 const FEATURED = [
   "RibbonWinForms",
+  "WizardControl",
   "GraphicsWorkshop",
   "DesignSurfaceCSharp",
   "DesignSurface.NET",
@@ -58,6 +59,12 @@ const FEATURED = [
 ];
 
 const OVERRIDES = {
+  WizardControl: {
+    title: "Wizard Controls",
+    description:
+      "L-shaped ImageBox surface for WinForms with lettered drag handles, generated colour art, source-image filters, and the gallery host plus editor panels that drive them. Packaged as WizardControls.WinForms.",
+    category: "ui"
+  },
   "Floating-Toolbar": {
     title: "Floating Toolbar",
     description:
