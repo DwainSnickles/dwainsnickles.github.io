@@ -44,14 +44,7 @@
       "forks": 0,
       "fork": false,
       "nuget": false,
-      "topics": [
-        "csharp",
-        "custom-controls",
-        "design-surface",
-        "dotnet10",
-        "image-editing",
-        "winforms"
-      ],
+      "topics": [],
       "updated": "2026-12-05",
       "homepage": null,
       "url": "https://github.com/DwainSnickles/WizardControl",
@@ -173,7 +166,7 @@
       "homepage": "https://dwainsnickles.github.io/repo/memoryoptimizerpro.html",
       "url": "https://github.com/DwainSnickles/MemoryOptimizerPro",
       "featured": true,
-      "featuredRank": 6,
+      "featuredRank": 5,
       "private": true
     },
     {
@@ -318,7 +311,7 @@
         "portfolio",
         "website"
       ],
-      "updated": "2026-12-03",
+      "updated": "2026-12-05",
       "homepage": null,
       "url": "https://github.com/DwainSnickles/dwainsnickles.github.io",
       "featured": false,
