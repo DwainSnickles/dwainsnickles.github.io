@@ -76,7 +76,18 @@
         ".NET 10 SDK, targeting net10.0-windows",
         "Windows Forms \u2014 no third-party packages"
       ],
-      "shotsNote": "No screenshots are published yet: build the repository and run its design form to see the surface, the handles and the editor panels.",
+      "shots": [
+        {
+          "src": "assets/repos/wizardcontrol/host.png",
+          "alt": "The WizardControlsHost gallery: an ImageBox surface with lettered drag handles on the left, the Surface editor with colour mix and filter sliders in the middle, and a property grid listing the ImageBox properties on the right",
+          "caption": "The gallery host: the surface, the editor stack that drives it, and a property grid over the same control."
+        },
+        {
+          "src": "assets/repos/wizardcontrol/imagebox.png",
+          "alt": "ImageBox on its own on a dark background: an L-shaped surface filled with generated colour art, outlined by a thin white border with handles A to H around it",
+          "caption": "ImageBox on its own: one L, one image, handles A\u2013H for every arm length and corner radius."
+        }
+      ],
       "links": [
         {
           "label": "Repository",
