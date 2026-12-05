@@ -24,7 +24,7 @@
         },
         {
           "title": "A gallery host you can drop",
-          "text": "WizardControlsHost builds its own three-panel layout in code \u2014 surface, editor stack, PropertyGrid \u2014 so the whole thing drops on a form without serialising children into it."
+          "text": "WizardControlsHost builds its own three-panel layout in code \u2014 surface, editor stack, PropertyGrid \u2014 so the whole thing drops on a form without serialising children into it. The designer shows all three; when the app runs the editors hide and only the L surface is left."
         },
         {
           "title": "A designer that still works",
@@ -58,7 +58,7 @@
         {
           "label": "Drop the gallery on a form",
           "code": "var host = new WizardControlsHost { Dock = DockStyle.Fill };\nControls.Add(host);",
-          "note": "It lays out its own surface, editors and PropertyGrid, so there are no designer children to wire up."
+          "note": "It lays out its own surface, editors and PropertyGrid, so there are no designer children to wire up \u2014 and at run time only the surface remains."
         },
         {
           "label": "Shape the surface in code",
