@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxBox HelpDesk — Desktop Support Vote</title>
+<meta name="description" content="Tell us whether you would donate if MaxBox HelpDesk offered remote desktop support. Live yes and no totals.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #04060c;
+    --card: #0e1220;
+    --line: #1d2438;
+    --text: #e7ecf5;
+    --muted: #93a0b8;
+    --accent: #4fc3f7;
+    --yes: #43a047;
+    --no: #c62828;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: radial-gradient(1200px 600px at 50% -10%, #101a33 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  main {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 34px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+  .lead {
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .question {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 22px 0 18px;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  button {
+    flex: 1 1 220px;
+    min-height: 56px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .08s ease, filter .15s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.1); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  #yesBtn { background: var(--yes); }
+  #noBtn { background: var(--no); }
+  .results {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .totals {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .totals strong { color: var(--text); font-size: 18px; }
+  .bar {
+    display: flex;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #1b2233;
+  }
+  #barYes { background: var(--yes); width: 0; transition: width .35s ease; }
+  #barNo { background: var(--no); width: 0; transition: width .35s ease; }
+  .split {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .status {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 22px;
+  }
+  .status.ok { color: #a5d6a7; }
+  .status.warn { color: #ffcc80; }
+  footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">MaxBox HelpDesk</p>
+  <h1>Desktop support is in development</h1>
+  <p class="lead">
+    Remote desktop support lets a help desk see and control the box directly.
+    It is not available yet. Your vote helps decide whether it is worth the work.
+  </p>
+
+  <p class="question">If desktop support were available, would you donate to keep it running?</p>
+
+  <div class="actions">
+    <button id="yesBtn" type="button">Yes, I would donate</button>
+    <button id="noBtn" type="button">No, I would not</button>
+  </div>
+
+  <section class="results" aria-live="polite">
+    <div class="totals">
+      <span>Yes: <strong id="yesCount">—</strong></span>
+      <span>No: <strong id="noCount">—</strong></span>
+    </div>
+    <div class="bar"><div id="barYes"></div><div id="barNo"></div></div>
+    <div class="split">
+      <span id="yesPct">—</span>
+      <span id="noPct">—</span>
+    </div>
+    <p class="status" id="status">Loading the totals…</p>
+  </section>
+
+  <footer>
+    <span>One vote per browser. No personal data is collected.</span>
+    <span><a href="./index.html">Back to the site</a> · <a href="./downloads.html">Downloads</a></span>
+  </footer>
+</main>
+
+<script>
+  // Free public counter. One key per answer, so the totals are easy to read.
+  const BASE = "https://abacus.jasoncameron.dev";
+  const NAMESPACE = "maxboxhelpdesk";
+  const KEY_YES = "desktop-support-yes";
+  const KEY_NO = "desktop-support-no";
+  const VOTED_KEY = "maxbox-desktop-vote";
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const yesCount = document.getElementById("yesCount");
+  const noCount = document.getElementById("noCount");
+  const yesPct = document.getElementById("yesPct");
+  const noPct = document.getElementById("noPct");
+  const barYes = document.getElementById("barYes");
+  const barNo = document.getElementById("barNo");
+  const status = document.getElementById("status");
+
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function paint(yes, no) {
+    const total = yes + no;
+    yesCount.textContent = yes;
+    noCount.textContent = no;
+
+    if (total === 0) {
+      yesPct.textContent = "No votes yet";
+      noPct.textContent = "";
+      barYes.style.width = "0";
+      barNo.style.width = "0";
+      return;
+    }
+
+    const yp = Math.round((yes / total) * 100);
+    const np = 100 - yp;
+    yesPct.textContent = yp + "% yes";
+    noPct.textContent = np + "% no";
+    barYes.style.width = yp + "%";
+    barNo.style.width = np + "%";
+  }
+
+  async function readCount(key) {
+    const reply = await fetch(BASE + "/get/" + NAMESPACE + "/" + key, { cache: "no-store" });
+    // A key appears at its first vote, so a missing key means zero votes.
+    if (reply.status === 404) return 0;
+    if (!reply.ok) throw new Error("read failed");
+    const body = await reply.json();
+    return Number(body.value) || 0;
+  }
+
+  async function loadTotals() {
+    try {
+      const [yes, no] = await Promise.all([readCount(KEY_YES), readCount(KEY_NO)]);
+      paint(yes, no);
+      if (!localStorage.getItem(VOTED_KEY)) setStatus("Thanks for taking a look.");
+    } catch (err) {
+      setStatus("The totals are not available right now. Try again in a minute.", "warn");
+    }
+  }
+
+  async function vote(kind) {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    setStatus("Sending your vote…");
+
+    const key = kind === "yes" ? KEY_YES : KEY_NO;
+    try {
+      const reply = await fetch(BASE + "/hit/" + NAMESPACE + "/" + key, { cache: "no-store" });
+      if (!reply.ok) throw new Error("write failed");
+      localStorage.setItem(VOTED_KEY, kind);
+      setStatus(kind === "yes" ? "Thank you. Your yes vote is recorded." : "Thank you. Your no vote is recorded.", "ok");
+      await loadTotals();
+      setStatus(kind === "yes" ? "Thank you. Your yes vote is recorded." : "Thank you. Your no vote is recorded.", "ok");
+    } catch (err) {
+      setStatus("Your vote did not go through. Check the connection and try again.", "warn");
+      yesBtn.disabled = false;
+      noBtn.disabled = false;
+    }
+  }
+
+  yesBtn.addEventListener("click", () => vote("yes"));
+  noBtn.addEventListener("click", () => vote("no"));
+
+  if (localStorage.getItem(VOTED_KEY)) {
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+    setStatus("You already voted from this browser. The totals below stay live.");
+  }
+
+  loadTotals();
+</script>
+</body>
+</html>
