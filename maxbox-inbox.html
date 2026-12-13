@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxBox HelpDesk — Feedback inbox</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #04060c; --card: #0e1220; --line: #1d2438; --text: #e7ecf5;
+    --muted: #93a0b8; --accent: #4fc3f7; --field: #121a2c; --ok: #43a047; --warn: #ef6c00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 32px 20px;
+    background: radial-gradient(1200px 600px at 50% -10%, #101a33 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 900px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 8px;
+  }
+  h1 { font-size: 28px; margin: 0 0 18px; }
+  h2 { font-size: 18px; margin: 0; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input {
+    flex: 1 1 260px; background: var(--field); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); font: inherit; padding: 12px 14px;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  button {
+    min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 10px;
+    font: inherit; font-weight: 700; color: #fff; background: #1565c0; cursor: pointer;
+  }
+  button.ghost { background: #37474f; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .status { margin: 14px 0 0; font-size: 14px; color: var(--muted); min-height: 20px; }
+  .status.warn { color: #ffcc80; }
+  .msg {
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    margin: 14px 0 0; background: #101728;
+  }
+  .msg .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .msg .who { font-weight: 700; }
+  .msg .when { color: var(--muted); font-size: 13px; }
+  .msg .topic {
+    display: inline-block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: #b3e5fc; background: #123; border-radius: 999px; padding: 3px 10px; margin-top: 6px;
+  }
+  .msg p { margin: 10px 0 0; white-space: pre-wrap; }
+  .msg a { color: var(--accent); }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">MaxBox HelpDesk</p>
+  <h1>Feedback inbox</h1>
+
+  <section class="panel" id="gate">
+    <p class="status" id="gateText">Type the inbox code. It is not stored in this page.</p>
+    <div class="row">
+      <input id="code" type="password" placeholder="Inbox code" autocomplete="off" maxlength="64">
+      <button id="open">Open</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="list" style="display:none">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 id="count">Messages</h2>
+      <div class="row">
+        <button class="ghost" id="refresh">Refresh</button>
+        <button class="ghost" id="lock">Lock</button>
+      </div>
+    </div>
+    <p class="status" id="status"></p>
+    <div id="items"></div>
+  </section>
+
+  <footer>Only you can read this page: it needs the inbox code, and the code is checked on the server.</footer>
+</main>
+
+<script>
+  // Address of the worker. Fill it after "wrangler deploy".
+  const API = "PASTE_WORKER_URL_HERE";
+
+  const gate = document.getElementById("gate");
+  const list = document.getElementById("list");
+  const codeInput = document.getElementById("code");
+  const gateText = document.getElementById("gateText");
+  const openBtn = document.getElementById("open");
+  const refreshBtn = document.getElementById("refresh");
+  const lockBtn = document.getElementById("lock");
+  const status = document.getElementById("status");
+  const items = document.getElementById("items");
+  const count = document.getElementById("count");
+
+  let code = sessionStorage.getItem("maxbox-inbox-code") || "";
+
+  function setStatus(text, warn) {
+    status.textContent = text;
+    status.className = "status" + (warn ? " warn" : "");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  async function load() {
+    if (API.startsWith("PASTE")) {
+      setStatus("The inbox server is not set up yet.", true);
+      return;
+    }
+
+    setStatus("Loading…");
+    try {
+      const reply = await fetch(API.replace(/\/$/, "") + "/feedback?code=" + encodeURIComponent(code), {
+        cache: "no-store"
+      });
+
+      if (reply.status === 401) {
+        lock();
+        gateText.textContent = "That code is not right. Try again.";
+        return;
+      }
+      if (!reply.ok) throw new Error("load failed");
+
+      const body = await reply.json();
+      render(body.messages || []);
+      setStatus("Last read " + new Date().toLocaleTimeString());
+    } catch (err) {
+      setStatus("The inbox did not load. Check the connection and try again.", true);
+    }
+  }
+
+  function render(messages) {
+    count.textContent = messages.length + (messages.length === 1 ? " message" : " messages");
+    items.innerHTML = "";
+
+    if (messages.length === 0) {
+      items.innerHTML = '<p class="status">No messages yet.</p>';
+      return;
+    }
+
+    for (const m of messages) {
+      const when = new Date(m.when).toLocaleString();
+      const who = m.name || m.email || "No name";
+      const mail = m.email
+        ? ' &lt;' + '<a href="mailto:' + escapeHtml(m.email) + '">' + escapeHtml(m.email) + "</a>&gt;"
+        : "";
+
+      items.insertAdjacentHTML("beforeend",
+        '<article class="msg">' +
+          '<div class="head"><span class="who">' + escapeHtml(who) + mail + "</span>" +
+          '<span class="when">' + escapeHtml(when) + "</span></div>" +
+          (m.topic ? '<span class="topic">' + escapeHtml(m.topic) + "</span>" : "") +
+          "<p>" + escapeHtml(m.message) + "</p>" +
+        "</article>");
+    }
+  }
+
+  function lock() {
+    code = "";
+    sessionStorage.removeItem("maxbox-inbox-code");
+    list.style.display = "none";
+    gate.style.display = "block";
+    codeInput.value = "";
+  }
+
+  openBtn.addEventListener("click", () => {
+    code = codeInput.value.trim();
+    if (code.length === 0) {
+      gateText.textContent = "Type the inbox code first.";
+      return;
+    }
+    sessionStorage.setItem("maxbox-inbox-code", code);
+    gate.style.display = "none";
+    list.style.display = "block";
+    load();
+  });
+
+  codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") openBtn.click(); });
+  refreshBtn.addEventListener("click", load);
+  lockBtn.addEventListener("click", lock);
+
+  if (code) {
+    gate.style.display = "none";
+    list.style.display = "block";
+    load();
+  }
+</script>
+</body>
+</html>
