@@ -53,6 +53,10 @@
     line-height: 1.2;
     margin: 0 0 14px;
   }
+  h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
   .lead {
     color: var(--muted);
     margin: 0 0 6px;
@@ -84,6 +88,17 @@
   button:disabled { opacity: .45; cursor: not-allowed; }
   #yesBtn { background: var(--yes); }
   #noBtn { background: var(--no); }
+
+  .thanks {
+    margin: 22px 0 0;
+    padding: 20px 22px;
+    border: 1px solid #2e7d32;
+    border-radius: 12px;
+    background: #10231a;
+  }
+  .thanks p { margin: 6px 0 0; color: #c8e6c9; }
+  .hidden { display: none; }
+
   .results {
     margin-top: 28px;
     padding-top: 22px;
@@ -128,13 +143,7 @@
     border-top: 1px solid var(--line);
     font-size: 13px;
     color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -146,11 +155,17 @@
     It is not available yet. Your vote helps decide whether it is worth the work.
   </p>
 
-  <p class="question">If desktop support were available, would you donate to keep it running?</p>
+  <div id="voteBox">
+    <p class="question">If desktop support were available, would you donate to keep it running?</p>
+    <div class="actions">
+      <button id="yesBtn" type="button">Yes, I would donate</button>
+      <button id="noBtn" type="button">No, I would not</button>
+    </div>
+  </div>
 
-  <div class="actions">
-    <button id="yesBtn" type="button">Yes, I would donate</button>
-    <button id="noBtn" type="button">No, I would not</button>
+  <div id="thanks" class="thanks hidden" role="status" aria-live="polite">
+    <h2>Thank you</h2>
+    <p>We value your time. Your answer is recorded.</p>
   </div>
 
   <section class="results" aria-live="polite">
@@ -166,10 +181,7 @@
     <p class="status" id="status">Loading the totals…</p>
   </section>
 
-  <footer>
-    <span>One vote per browser. No personal data is collected.</span>
-    <span><a href="./index.html">Back to the site</a> · <a href="./downloads.html">Downloads</a></span>
-  </footer>
+  <footer>One vote per browser. No personal data is collected.</footer>
 </main>
 
 <script>
@@ -180,6 +192,8 @@
   const KEY_NO = "desktop-support-no";
   const VOTED_KEY = "maxbox-desktop-vote";
 
+  const voteBox = document.getElementById("voteBox");
+  const thanks = document.getElementById("thanks");
   const yesBtn = document.getElementById("yesBtn");
   const noBtn = document.getElementById("noBtn");
   const yesCount = document.getElementById("yesCount");
@@ -190,15 +204,17 @@
   const barNo = document.getElementById("barNo");
   const status = document.getElementById("status");
 
+  let totals = { yes: 0, no: 0 };
+
   function setStatus(text, kind) {
     status.textContent = text;
     status.className = "status" + (kind ? " " + kind : "");
   }
 
-  function paint(yes, no) {
-    const total = yes + no;
-    yesCount.textContent = yes;
-    noCount.textContent = no;
+  function paint() {
+    const total = totals.yes + totals.no;
+    yesCount.textContent = totals.yes;
+    noCount.textContent = totals.no;
 
     if (total === 0) {
       yesPct.textContent = "No votes yet";
@@ -208,12 +224,11 @@
       return;
     }
 
-    const yp = Math.round((yes / total) * 100);
-    const np = 100 - yp;
+    const yp = Math.round((totals.yes / total) * 100);
     yesPct.textContent = yp + "% yes";
-    noPct.textContent = np + "% no";
+    noPct.textContent = (100 - yp) + "% no";
     barYes.style.width = yp + "%";
-    barNo.style.width = np + "%";
+    barNo.style.width = (100 - yp) + "%";
   }
 
   async function readCount(key) {
@@ -226,45 +241,59 @@
   }
 
   async function loadTotals() {
-    try {
-      const [yes, no] = await Promise.all([readCount(KEY_YES), readCount(KEY_NO)]);
-      paint(yes, no);
-      if (!localStorage.getItem(VOTED_KEY)) setStatus("Thanks for taking a look.");
-    } catch (err) {
-      setStatus("The totals are not available right now. Try again in a minute.", "warn");
-    }
+    const [yes, no] = await Promise.all([readCount(KEY_YES), readCount(KEY_NO)]);
+    totals = { yes, no };
+    paint();
   }
 
-  async function vote(kind) {
+  function showThanks() {
+    voteBox.classList.add("hidden");
+    thanks.classList.remove("hidden");
+  }
+
+  async function vote(kind, event) {
+    if (event) event.preventDefault();
+
     yesBtn.disabled = true;
     noBtn.disabled = true;
-    setStatus("Sending your vote…");
+    setStatus("Sending your answer…");
 
-    const key = kind === "yes" ? KEY_YES : KEY_NO;
     try {
+      if (!totals.yes && !totals.no) await loadTotals();
+
+      const key = kind === "yes" ? KEY_YES : KEY_NO;
       const reply = await fetch(BASE + "/hit/" + NAMESPACE + "/" + key, { cache: "no-store" });
       if (!reply.ok) throw new Error("write failed");
+
+      const body = await reply.json();
+      const value = Number(body.value);
+      if (kind === "yes") totals.yes = value || totals.yes + 1;
+      else totals.no = value || totals.no + 1;
+
+      paint();
       localStorage.setItem(VOTED_KEY, kind);
-      setStatus(kind === "yes" ? "Thank you. Your yes vote is recorded." : "Thank you. Your no vote is recorded.", "ok");
-      await loadTotals();
-      setStatus(kind === "yes" ? "Thank you. Your yes vote is recorded." : "Thank you. Your no vote is recorded.", "ok");
+      setStatus("Your answer is counted. The totals below update by themselves.");
+      showThanks();
     } catch (err) {
-      setStatus("Your vote did not go through. Check the connection and try again.", "warn");
+      setStatus("Your answer did not go through. Check the connection and try again.", "warn");
       yesBtn.disabled = false;
       noBtn.disabled = false;
     }
   }
 
-  yesBtn.addEventListener("click", () => vote("yes"));
-  noBtn.addEventListener("click", () => vote("no"));
+  yesBtn.addEventListener("click", (e) => vote("yes", e));
+  noBtn.addEventListener("click", (e) => vote("no", e));
 
   if (localStorage.getItem(VOTED_KEY)) {
     yesBtn.disabled = true;
     noBtn.disabled = true;
+    showThanks();
     setStatus("You already voted from this browser. The totals below stay live.");
   }
 
-  loadTotals();
+  loadTotals()
+    .then(() => { if (!localStorage.getItem(VOTED_KEY)) setStatus("Thank you for taking a look."); })
+    .catch(() => setStatus("The totals are not available right now. Try again in a minute.", "warn"));
 </script>
 </body>
 </html>
