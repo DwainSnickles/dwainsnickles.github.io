@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxBox HelpDesk — Chat</title>
+<meta name="description" content="Chat with the MaxBox HelpDesk team, or ask the assistant to search InternetStreaming.info for your issue.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #04060c; --card: #0e1220; --line: #1d2438; --text: #e7ecf5;
+    --muted: #93a0b8; --accent: #4fc3f7; --field: #121a2c;
+    --ok: #43a047; --warn: #ef6c00; --ai: #00897b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 32px 20px;
+    background: radial-gradient(1200px 600px at 50% -10%, #101a33 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 860px; margin: 0 auto; }
+  .head { margin: 0 0 22px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin: 0 0 8px;
+  }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0; }
+
+  .tabs { display: flex; gap: 10px; margin: 22px 0 18px; flex-wrap: wrap; }
+  .tab {
+    flex: 1 1 220px; min-height: 54px; border: 1px solid var(--line);
+    border-radius: 12px; background: #101728; color: var(--text);
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { border-color: var(--accent); background: #132238; }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 24px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  }
+  .hidden { display: none; }
+
+  .state {
+    display: inline-block; font-size: 13px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px; margin: 0 0 14px;
+    background: #33334d; color: #fff;
+  }
+  .state.on { background: var(--ok); }
+  .state.off { background: #b71c1c; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  input, textarea {
+    flex: 1 1 240px; background: var(--field); border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); font: inherit; padding: 12px 14px;
+  }
+  textarea { min-height: 90px; width: 100%; flex: 1 1 100%; resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+  button.go {
+    min-height: 48px; padding: 0 22px; border: 1px solid transparent;
+    border-radius: 10px; font: inherit; font-weight: 700; color: #fff;
+    background: var(--ok); cursor: pointer;
+  }
+  button.go:disabled { opacity: .5; cursor: not-allowed; }
+  button.ai { background: var(--ai); }
+  button.open { background: #1565c0; }
+
+  .thread { margin: 22px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 92%; padding: 14px 16px; border-radius: 12px; }
+  .msg.me { align-self: flex-end; background: #17324d; }
+  .msg.bot { align-self: flex-start; background: #10231f; border: 1px solid #1c3b32; }
+  .msg p { margin: 0 0 8px; }
+  .msg p:last-child { margin: 0; }
+
+  .find { margin: 12px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: #0b1524; border-radius: 6px; }
+  .find a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .find a:hover { text-decoration: underline; }
+  .find .snip { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+
+  .status { margin: 14px 0 0; font-size: 14px; color: var(--muted); min-height: 22px; }
+  .status.ok { color: #a5d6a7; }
+  .status.warn { color: #ffcc80; }
+
+  .thanks { margin: 16px 0 0; padding: 18px; border: 1px solid #2e7d32; border-radius: 12px; background: #10231a; }
+  .thanks p { margin: 6px 0 0; color: #c8e6c9; }
+
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+  a.plain { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <p class="eyebrow">MaxBox HelpDesk</p>
+    <h1>Chat</h1>
+    <p class="lead">Talk to us when we are online, or let the assistant search InternetStreaming.info for your issue.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabLive" role="tab" aria-selected="true">Chat with us</button>
+    <button class="tab" id="tabAi" role="tab" aria-selected="false">AI chat</button>
+  </div>
+
+  <!-- Live chat -->
+  <section class="panel" id="panelLive" role="tabpanel">
+    <span class="state off" id="liveState">Checking…</span>
+    <h2>Chat with us</h2>
+    <p class="lead" id="liveText">Checking if the team is online.</p>
+
+    <div id="liveOnline" class="hidden">
+      <div class="row">
+        <button class="go open" id="openChat">Open the chat</button>
+      </div>
+    </div>
+
+    <div id="liveOffline" class="hidden">
+      <p class="lead">Leave a message with your email address. We reply as soon as we are back.</p>
+      <form id="offlineForm" novalidate>
+        <div class="row">
+          <input id="offEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120">
+          <input id="offName" type="text" placeholder="Name (optional)" autocomplete="name" maxlength="80">
+        </div>
+        <div class="row">
+          <textarea id="offMessage" placeholder="What do you need help with?"></textarea>
+        </div>
+        <input type="text" id="offHoney" tabindex="-1" autocomplete="off"
+               style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="row">
+          <button class="go" id="offSend" type="submit">Send the message</button>
+        </div>
+        <p class="status" id="offStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="thanks hidden" id="offThanks">
+        <h2>Thank you</h2>
+        <p>We value your time. Your message is on its way and we will reply by email.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI chat -->
+  <section class="panel hidden" id="panelAi" role="tabpanel">
+    <h2>AI chat</h2>
+    <p class="lead">Ask about a problem. The assistant searches the pages of InternetStreaming.info and reports what it finds.</p>
+
+    <div class="thread" id="thread" aria-live="polite"></div>
+
+    <div class="row">
+      <input id="askInput" type="text" placeholder="For example: the picture keeps freezing" maxlength="300">
+      <button class="go ai" id="askBtn">Ask</button>
+    </div>
+    <p class="status" id="aiStatus" role="status" aria-live="polite">Ready.</p>
+  </section>
+
+  <footer>
+    <a class="plain" href="https://www.internetstreaming.info/" target="_blank" rel="noopener">InternetStreaming.info</a>
+  </footer>
+</main>
+
+<script>
+  // ---------- tabs ----------
+  const tabLive = document.getElementById("tabLive");
+  const tabAi = document.getElementById("tabAi");
+  const panelLive = document.getElementById("panelLive");
+  const panelAi = document.getElementById("panelAi");
+
+  function showTab(which) {
+    const live = which === "live";
+    panelLive.classList.toggle("hidden", !live);
+    panelAi.classList.toggle("hidden", live);
+    tabLive.classList.toggle("active", live);
+    tabAi.classList.toggle("active", !live);
+    tabLive.setAttribute("aria-selected", String(live));
+    tabAi.setAttribute("aria-selected", String(!live));
+  }
+  tabLive.addEventListener("click", () => showTab("live"));
+  tabAi.addEventListener("click", () => showTab("ai"));
+
+  // ---------- live chat state ----------
+  // maxbox-online.json is a small file on this site. Set "online": true when
+  // you are at the desk, and "chatUrl" to the page or app that takes the chat.
+  const liveState = document.getElementById("liveState");
+  const liveText = document.getElementById("liveText");
+  const liveOnline = document.getElementById("liveOnline");
+  const liveOffline = document.getElementById("liveOffline");
+  const openChat = document.getElementById("openChat");
+
+  let chatUrl = "https://www.internetstreaming.info/";
+
+  fetch("maxbox-online.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : { online: false }))
+    .then((cfg) => {
+      if (cfg.chatUrl) chatUrl = cfg.chatUrl;
+      const online = cfg.online === true;
+      liveState.textContent = online ? "Online now" : "Offline now";
+      liveState.className = "state " + (online ? "on" : "off");
+      liveText.textContent = online
+        ? "We are at the desk. Open the chat and type your question."
+        : "We are away from the desk. Leave a message and we will reply by email.";
+      if (online) liveOnline.classList.remove("hidden");
+      else liveOffline.classList.remove("hidden");
+    })
+    .catch(() => {
+      liveState.textContent = "Offline now";
+      liveState.className = "state off";
+      liveText.textContent = "We are away from the desk. Leave a message and we will reply by email.";
+      liveOffline.classList.remove("hidden");
+    });
+
+  openChat.addEventListener("click", () => window.open(chatUrl, "_blank", "noopener"));
+
+  // ---------- offline message ----------
+  const offForm = document.getElementById("offlineForm");
+  const offStatus = document.getElementById("offStatus");
+  const offThanks = document.getElementById("offThanks");
+  const offSend = document.getElementById("offSend");
+
+  function offSet(text, kind) {
+    offStatus.textContent = text;
+    offStatus.className = "status" + (kind ? " " + kind : "");
+  }
+
+  offForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("offEmail").value.trim();
+    const name = document.getElementById("offName").value.trim();
+    const message = document.getElementById("offMessage").value.trim();
+    if (document.getElementById("offHoney").value) return;
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      offSet("Please enter a correct email address, so we can reply.", "warn");
+      return;
+    }
+    if (message.length < 10) {
+      offSet("Please write a few more words about the problem.", "warn");
+      return;
+    }
+
+    offSend.disabled = true;
+    offSet("Sending your message…");
+
+    try {
+      const reply = await fetch("https://formsubmit.co/ajax/dwainsnickles@hotmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: "MaxBox chat message (we were offline)",
+          _template: "table"
+        })
+      });
+      const body = await reply.json().catch(() => ({}));
+      if (!reply.ok || body.success === "false" || body.success === false) throw new Error("send failed");
+
+      offForm.classList.add("hidden");
+      offThanks.classList.remove("hidden");
+    } catch (err) {
+      offSet("Your message did not go through. Check the connection and try again.", "warn");
+      offSend.disabled = false;
+    }
+  });
+
+  // ---------- AI chat: search the site text ----------
+  const thread = document.getElementById("thread");
+  const askInput = document.getElementById("askInput");
+  const askBtn = document.getElementById("askBtn");
+  const aiStatus = document.getElementById("aiStatus");
+
+  const STOP = new Set(["the","and","for","are","but","not","you","your","with","this","that","have",
+    "has","was","were","from","they","them","what","when","how","why","can","cant","does","dont",
+    "isnt","its","about","into","out","get","got","use","using","any","all","one","two","help","please",
+    "need","want","try","tried","keep","keeps","still","just","very","too","then","than","there","here"]);
+
+  let kb = null;
+
+  async function loadKb() {
+    if (kb) return kb;
+    const reply = await fetch("maxbox-kb.json", { cache: "force-cache" });
+    if (!reply.ok) throw new Error("kb missing");
+    kb = await reply.json();
+    return kb;
+  }
+
+  function words(text) {
+    return (text || "").toLowerCase().match(/[a-z0-9']{3,}/g) || [];
+  }
+
+  function addMessage(kind, html) {
+    const div = document.createElement("div");
+    div.className = "msg " + kind;
+    div.innerHTML = html;
+    thread.appendChild(div);
+    thread.scrollIntoView({ block: "end", behavior: "smooth" });
+    return div;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function snippet(text, terms) {
+    const lower = text.toLowerCase();
+    let at = -1;
+    for (const t of terms) {
+      const i = lower.indexOf(t);
+      if (i >= 0 && (at < 0 || i < at)) at = i;
+    }
+    if (at < 0) return text.slice(0, 180);
+    const start = Math.max(0, at - 90);
+    const end = Math.min(text.length, at + 170);
+    return (start > 0 ? "… " : "") + text.slice(start, end).replace(/\s+/g, " ").trim() + " …";
+  }
+
+  async function ask() {
+    const question = askInput.value.trim();
+    if (question.length < 3) {
+      aiStatus.textContent = "Type a few words about the problem first.";
+      return;
+    }
+
+    aiStatus.textContent = "";
+    addMessage("me", "<p>" + escapeHtml(question) + "</p>");
+    askInput.value = "";
+    askBtn.disabled = true;
+
+    try {
+      const pages = await loadKb();
+      const terms = [...new Set(words(question).filter((w) => !STOP.has(w)))];
+      if (terms.length === 0) {
+        addMessage("bot", "<p>Please add one or two words about the problem, for example “freezing” or “remote”." + "</p>");
+        aiStatus.textContent = "Ready.";
+        askBtn.disabled = false;
+        return;
+      }
+
+      const score = (page) => {
+        const title = page.title.toLowerCase();
+        const text = page.text.toLowerCase();
+        let s = 0;
+        for (const t of terms) {
+          if (title.includes(t)) s += 6;
+          const hits = text.split(t).length - 1;
+          s += Math.min(hits, 6);
+        }
+        return s;
+      };
+
+      const ranked = pages
+        .map((p) => ({ page: p, s: score(p) }))
+        .filter((r) => r.s >= 2)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 3);
+
+      if (ranked.length === 0) {
+        addMessage("bot",
+          "<p>I found nothing on InternetStreaming.info that matches <strong>" + escapeHtml(terms.join(", ")) +
+          "</strong>.</p><p>Send this to the team with FEEDBACK, and we will look at it.</p>");
+        aiStatus.textContent = "No match on the site.";
+        askBtn.disabled = false;
+        return;
+      }
+
+      let html = "<p>I searched InternetStreaming.info for <strong>" + escapeHtml(terms.join(", ")) +
+        "</strong> and found " + ranked.length + (ranked.length === 1 ? " page:" : " pages:") + "</p>";
+
+      for (const r of ranked) {
+        html += '<div class="find"><a href="' + r.page.url + '" target="_blank" rel="noopener">' +
+          escapeHtml(r.page.title) + "</a>" +
+          '<p class="snip">' + escapeHtml(snippet(r.page.text, terms)) + "</p></div>";
+      }
+
+      html += "<p>If this does not answer it, send FEEDBACK and we will reply.</p>";
+      addMessage("bot", html);
+      aiStatus.textContent = "Found " + ranked.length + " on the site.";
+    } catch (err) {
+      addMessage("bot", "<p>The site index did not load. Check the connection and try again.</p>");
+      aiStatus.textContent = "Search is not available right now.";
+    } finally {
+      askBtn.disabled = false;
+    }
+  }
+
+  askBtn.addEventListener("click", ask);
+  askInput.addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
+</script>
+</body>
+</html>
