@@ -15,15 +15,19 @@
     { key: "contact", label: "Contact", href: "contact.html" }
   ];
 
-  /* A missing key answers 404 with {"error":"Key not found"}; a dead service
-     fails the request. Both come back as null so the row can say "—" instead of
-     pretending the page had no visitors. */
+  /* A missing key answers 404 with {"error":"Key not found"}: that is a real
+     zero, because the page simply has no views yet. A dead service fails the
+     request, and so does any status other than 200 or 404: that is null, so the
+     row can say "—" instead of pretending the page had no visitors. */
   function read(key) {
     return fetch(API + encodeURIComponent(key), { cache: "no-store" })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        var n = data ? Number(data.value) : NaN;
-        return isFinite(n) ? n : 0;
+      .then(function (res) {
+        if (res.status === 404) return 0;
+        if (!res.ok) return null;
+        return res.json().then(function (data) {
+          var n = data ? Number(data.value) : NaN;
+          return isFinite(n) ? n : null;
+        });
       })
       .catch(function () { return null; });
   }
@@ -92,12 +96,14 @@
     }
   }
 
-  /* The video page keeps its own keys and its own panel, so these numbers never
-     mix with the page views in the list above: `maxbox` counts page views and
-     `maxbox-plays` counts the times the tour video was played. */
+  /* The MaxBox tour page keeps its own keys and its own panel, so these numbers
+     never mix with the page views in the list above: `maxbox` counts page views,
+     `maxbox-plays` counts the times the tour video was played and `maxbox-apk`
+     counts the clicks on the APK download button. */
   var VIDEO_KEYS = [
-    { key: "maxbox", label: "Video page views" },
-    { key: "maxbox-plays", label: "Tour video plays" }
+    { key: "maxbox", label: "Video page views", one: "view", many: "views" },
+    { key: "maxbox-plays", label: "Tour video plays", one: "play", many: "plays" },
+    { key: "maxbox-apk", label: "APK download clicks", one: "click", many: "clicks" }
   ];
 
   function renderVideo(values) {
@@ -113,21 +119,23 @@
       box.appendChild(row({ label: item.label, href: "maxbox.html", value: item.value }, max));
     });
 
-    var views = values[0] ? values[0].value : null;
-    var plays = values[1] ? values[1].value : null;
     var line = document.getElementById("videoTotal");
     if (line) {
-      line.textContent = (views === null ? "—" : views.toLocaleString("en-US"))
-        + (views === 1 ? " view" : " views")
-        + " · " + (plays === null ? "—" : plays.toLocaleString("en-US"))
-        + (plays === 1 ? " play" : " plays")
-        + " · separate from the page totals above";
+      var parts = [];
+      values.forEach(function (item) {
+        if (typeof item.value === "number") {
+          parts.push(item.value.toLocaleString("en-US") + " " + (item.value === 1 ? item.one : item.many));
+        }
+      });
+      line.textContent = parts.length
+        ? parts.join(" · ") + " · separate from the page totals above"
+        : "These counters could not be read · they are not in the page totals";
     }
   }
 
   Promise.all(VIDEO_KEYS.map(function (item) {
     return read(item.key).then(function (value) {
-      return { label: item.label, value: value };
+      return { label: item.label, one: item.one, many: item.many, value: value };
     });
   })).then(renderVideo);
 

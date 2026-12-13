@@ -11,6 +11,7 @@ footer. There is no account and no tracking cookie; to see every number at once,
 `https://abacus.jasoncameron.dev/get/dwainsnickles.github.io/<key>`, where the key is `home`,
 `projects`, `about`, `contact`, `maxbox`, or `repo-<RepositoryName>` for an individual case study.
 The tour video has its own play counter under `maxbox-plays`, so plays stay apart from page views.
+Clicks on the APK download button count under `maxbox-apk`.
 
 ## Pages
 

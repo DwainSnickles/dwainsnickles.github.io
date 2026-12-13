@@ -261,6 +261,18 @@
       .then(function (data) { if (data) show(Number(data.value)); })
       .catch(function () { counted = false; });
   });
+
+  /* APK download clicks, under their own key. Both buttons on this page point at
+     the same file, so both count. This page does not show the number; the
+     private stats page does. */
+  var apkLinks = document.querySelectorAll('a[href$="MaxBoxHelpDesk.apk"]');
+  Array.prototype.forEach.call(apkLinks, function (link) {
+    link.addEventListener("click", function () {
+      if (isLocal) return;
+      window.fetch(API + "hit/dwainsnickles.github.io/maxbox-apk", { mode: "cors" })
+        .catch(function () { /* decoration only: a lost count must not block the download */ });
+    });
+  });
 })();
 </script>
 </body>
