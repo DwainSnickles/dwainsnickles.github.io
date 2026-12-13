@@ -92,6 +92,45 @@
     }
   }
 
+  /* The video page keeps its own keys and its own panel, so these numbers never
+     mix with the page views in the list above: `maxbox` counts page views and
+     `maxbox-plays` counts the times the tour video was played. */
+  var VIDEO_KEYS = [
+    { key: "maxbox", label: "Video page views" },
+    { key: "maxbox-plays", label: "Tour video plays" }
+  ];
+
+  function renderVideo(values) {
+    var box = document.getElementById("videoStats");
+    if (!box) return;
+
+    var max = values.reduce(function (best, item) {
+      return typeof item.value === "number" ? Math.max(best, item.value) : best;
+    }, 0);
+
+    box.textContent = "";
+    values.forEach(function (item) {
+      box.appendChild(row({ label: item.label, href: "maxbox.html", value: item.value }, max));
+    });
+
+    var views = values[0] ? values[0].value : null;
+    var plays = values[1] ? values[1].value : null;
+    var line = document.getElementById("videoTotal");
+    if (line) {
+      line.textContent = (views === null ? "—" : views.toLocaleString("en-US"))
+        + (views === 1 ? " view" : " views")
+        + " · " + (plays === null ? "—" : plays.toLocaleString("en-US"))
+        + (plays === 1 ? " play" : " plays")
+        + " · separate from the page totals above";
+    }
+  }
+
+  Promise.all(VIDEO_KEYS.map(function (item) {
+    return read(item.key).then(function (value) {
+      return { label: item.label, value: value };
+    });
+  })).then(renderVideo);
+
   Promise.all([json("data/details.json"), json("data/repos.json")]).then(function (results) {
     var details = results[0];
     var index = results[1];

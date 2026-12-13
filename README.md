@@ -9,7 +9,8 @@ no framework, no cookies.
 Page views come from a plain counter per page (Abacus, `abacus.jasoncameron.dev`) shown in the
 footer. There is no account and no tracking cookie; to see every number at once, read
 `https://abacus.jasoncameron.dev/get/dwainsnickles.github.io/<key>`, where the key is `home`,
-`projects`, `about`, `contact`, or `repo-<RepositoryName>` for an individual case study.
+`projects`, `about`, `contact`, `maxbox`, or `repo-<RepositoryName>` for an individual case study.
+The tour video has its own play counter under `maxbox-plays`, so plays stay apart from page views.
 
 ## Pages
 

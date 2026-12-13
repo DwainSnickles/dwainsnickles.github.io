@@ -119,6 +119,9 @@
           The video shows the start screen, the main screen, the update check, the player install,
           the sign in and the player start. The video has no sound.
         </p>
+        <p class="mono small" style="color:var(--muted);margin-top:0.2rem">
+          <span class="hits" data-page="maxbox" hidden><span class="hits__count">0</span> <span class="hits__label">page views</span></span><span id="playSep" hidden> · </span><span class="hits" id="videoPlays" hidden><span class="hits__count">0</span> <span class="hits__label">plays</span></span>
+        </p>
         <div class="card-actions">
           <a class="btn btn--ghost" href="MaxBoxHelpDesk-tour.mp4" download>Download the MP4</a>
         </div>
@@ -210,12 +213,55 @@
     </div>
     <div class="footer__bottom">
       <span>© <span id="year">2026</span> Dwain Snickles</span>
-      <span class="hits" data-page="maxbox" hidden><span class="hits__count">0</span> <span class="hits__label">page views</span></span> <span><span class="ok">●</span> static build · GitHub Pages · no cookies</span>
+      <span><span class="ok">●</span> static build · GitHub Pages · no cookies</span>
     </div>
   </div>
 </footer>
 
 <script src="js/main.js" defer></script>
 <script src="js/share.js" defer></script>
+<script>
+/* Tour video play counter. Own key, so plays stay apart from page views.
+   One play per page load: pause and resume do not add to the count. */
+(function () {
+  "use strict";
+
+  var video = document.querySelector("#tour video");
+  var box = document.getElementById("videoPlays");
+  if (!video || !box || !window.fetch) return;
+
+  var API = "https://abacus.jasoncameron.dev/";
+  var PATH = "dwainsnickles.github.io/maxbox-plays";
+  var isLocal = /^(localhost|127\.0\.0\.1|::1)$/.test(window.location.hostname);
+  var counted = false;
+
+  function show(n) {
+    if (!isFinite(n)) return;
+    var count = box.querySelector(".hits__count");
+    var label = box.querySelector(".hits__label");
+    var sep = document.getElementById("playSep");
+    if (count) count.textContent = Number(n).toLocaleString("en-US");
+    if (label) label.textContent = Number(n) === 1 ? "play" : "plays";
+    box.title = Number(n).toLocaleString("en-US") + (Number(n) === 1 ? " play of the tour video" : " plays of the tour video");
+    box.hidden = false;
+    if (sep) sep.hidden = false;
+  }
+
+  /* Read the number first, so a reader sees it without adding to it. */
+  window.fetch(API + "get/" + PATH, { mode: "cors" })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) { if (data) show(Number(data.value)); })
+    .catch(function () { /* decoration only */ });
+
+  video.addEventListener("play", function () {
+    if (counted || isLocal) return;
+    counted = true;
+    window.fetch(API + "hit/" + PATH, { mode: "cors" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) { if (data) show(Number(data.value)); })
+      .catch(function () { counted = false; });
+  });
+})();
+</script>
 </body>
 </html>
