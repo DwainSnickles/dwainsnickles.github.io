@@ -1,8 +1,8 @@
 {
-  "version": "1.0.2539.1400",
-  "code": 3657560,
-  "built": "2026-12-14 18:38 UTC",
+  "version": "1.0.2539.1401",
+  "code": 3657561,
+  "built": "2026-12-14 19:58 UTC",
   "apk": "MaxBoxHelpDesk.apk",
-  "apkBytes": 33858263,
-  "apkSha256": "1cb1202487a664f053e1be451582cad59235c9a8c5f8b81fda0d2667bec86808"
+  "apkBytes": 33882839,
+  "apkSha256": "0ab6329d1e7b80a5223146fea3b60fbd7b0ce94ca75b1988980774db0f9b844a"
 }
