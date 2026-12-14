@@ -99,7 +99,8 @@
   /* The MaxBox tour page keeps its own keys and its own panel, so these numbers
      never mix with the page views in the list above: `maxbox` counts page views,
      `maxbox-plays` counts the times the tour video was played and `maxbox-apk`
-     counts the clicks on the APK download button. */
+     counts every APK download click on the site, the tour page and the
+     downloads page. */
   var VIDEO_KEYS = [
     { key: "maxbox", label: "Video page views", one: "view", many: "views" },
     { key: "maxbox-plays", label: "Tour video plays", one: "play", many: "plays" },

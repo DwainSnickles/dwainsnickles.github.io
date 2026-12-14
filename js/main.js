@@ -50,6 +50,23 @@
   var autoHits = document.querySelector(".hits[data-page]");
   if (autoHits) countPage(autoHits, autoHits.getAttribute("data-page"), "page");
 
+  /* ---------- APK download clicks ----------
+     Every link to the APK on the site counts, under one key, so the number
+     covers every APK download: the tour page and the downloads page. One
+     listener on the document catches all of them, now and later. The download
+     must never wait for the count, so the request runs on its own. */
+  document.addEventListener("click", function (event) {
+    if (!window.fetch) return;
+    var link = event.target && event.target.closest
+      ? event.target.closest('a[href$="MaxBoxHelpDesk.apk"]')
+      : null;
+    if (!link) return;
+    var apkHost = window.location.hostname;
+    if (/^(localhost|127\.0\.0\.1|::1)$/.test(apkHost)) return;
+    window.fetch("https://abacus.jasoncameron.dev/hit/dwainsnickles.github.io/maxbox-apk", { mode: "cors" })
+      .catch(function () { /* decoration only: a lost count must not block the download */ });
+  });
+
   /* ---------- mobile nav ---------- */
   var nav = document.getElementById("nav");
   var navLinks = document.getElementById("navLinks");
