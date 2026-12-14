@@ -1026,6 +1026,34 @@ strong { color: var(--ink); font-weight: 600; }
   min-height: 1.2em;
   margin: 0.85rem 0 0;
 }
+.form-status.is-warn { color: #ffb86b; }
+
+/* --- rep comments ------------------------------------------------------- */
+.rep {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: rgba(6, 11, 20, 0.7);
+  padding: 1rem 1.1rem;
+  margin-top: 0.9rem;
+}
+.rep__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.rep__who { font-weight: 600; color: var(--ink); }
+.rep__store {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-left: 0.4rem;
+}
+.rep__when { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+.rep__text { margin: 0.55rem 0 0; white-space: pre-wrap; color: var(--ink-soft, var(--ink)); }
 
 /* --- CTA band ------------------------------------------------------------ */
 .cta {

@@ -180,6 +180,51 @@
 
     </div>
   </section>
+
+  <section class="section--tight" id="rep-comments" style="padding-top:0">
+    <div class="wrap">
+      <div class="card form-card" data-reveal>
+        <p class="eyebrow eyebrow--muted">MaxBox reps</p>
+        <h2 style="font-size:1.6rem">Leave a comment</h2>
+        <p class="small" style="color:var(--muted);margin-top:0.4rem">
+          Tell the next rep what works in the box. Every comment shows on the
+          <a href="maxbox-rep-comments.html">comments page</a>. That page is public, so do not
+          write a password, a customer name or a phone number.
+        </p>
+
+        <div id="repFormBox">
+          <form id="repForm" novalidate>
+            <div class="field">
+              <label for="repName">Your name</label>
+              <input id="repName" name="name" type="text" maxlength="60" autocomplete="name" placeholder="First name or handle">
+            </div>
+            <div class="field">
+              <label for="repStore">Store or region (optional)</label>
+              <input id="repStore" name="store" type="text" maxlength="60" placeholder="Where you use the box">
+            </div>
+            <div class="field">
+              <label for="repMessage">Your comment</label>
+              <textarea id="repMessage" name="message" maxlength="1200" placeholder="What works, what breaks, and what the box needs next."></textarea>
+            </div>
+            <input type="text" name="_honey" id="repHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <div class="form-actions">
+              <button class="btn btn--solid" type="submit" id="repSend">Save my comment</button>
+              <a class="btn btn--ghost" href="maxbox-rep-comments.html">Read all comments</a>
+            </div>
+            <p class="form-note" style="margin-top:0.9rem">
+              No account and no cookie. The comment is saved on this site and shows on the comments page.
+            </p>
+            <p class="form-status" id="repStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="repThanks" hidden>
+          <h3 style="margin-top:0.8rem">Thank you</h3>
+          <p class="small">Your comment is saved. <a href="maxbox-rep-comments.html">Read all comments</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -201,6 +246,7 @@
         <a href="maxbox-chat.html">Chat</a>
         <a href="maxbox-feedback.html">Feedback</a>
         <a href="maxbox-desktop-vote.html">Desktop support vote</a>
+        <a href="maxbox-rep-comments.html">Rep comments</a>
       </div>
       <div class="footer__col">
         <h4>Index</h4>
@@ -220,6 +266,8 @@
 
 <script src="js/main.js" defer></script>
 <script src="js/share.js" defer></script>
+<script src="js/rep-api.js" defer></script>
+<script src="js/rep-comments.js" defer></script>
 <script>
 /* Tour video play counter. Own key, so plays stay apart from page views.
    One play per page load: pause and resume do not add to the count. */

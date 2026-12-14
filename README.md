@@ -23,11 +23,20 @@ Every APK download link on the site counts under `maxbox-apk` — the tour page 
 | `about.html` | Profile, working rules, repo timeline, stack |
 | `contact.html` | Channel links and a form that composes a prefilled GitHub issue |
 
+## MaxBox rep comments
+
+Reps write a comment on `maxbox.html#rep-comments`. The list shows on `maxbox-rep-comments.html`.
+GitHub Pages cannot store text, so a small Cloudflare Worker in `worker/` does it, with a
+key-value store. Set its URL once in `js/rep-api.js`. The worker steps are in `worker/README.md`.
+
 ## Layout
 
 ```
 css/style.css            theme, components, responsive + reduced-motion rules
-js/main.js               nav, scroll progress, reveals, hero console, canvas, contact form
+js/main.js               nav, scroll progress, reveals, hero console, canvas, contact form, APK clicks
+js/rep-comments.js       rep comment form and comments list
+js/rep-api.js            address of the comments worker (one value to set)
+worker/                  Cloudflare Worker that stores the rep comments
 js/repos.js              renders data/repos.json into the featured grid, index list, filters
 downloads.html           the binary downloads page: portable builds and DLLs, no source archives
 js/repo.js               renders one case study from data/repos.json + data/details.json

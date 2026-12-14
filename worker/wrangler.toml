@@ -1,0 +1,9 @@
+name = "maxbox-rep-comments"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Comments live in this key-value store.
+# Replace the id with the one that "wrangler kv namespace create REP_COMMENTS" prints.
+[[kv_namespaces]]
+binding = "REP_COMMENTS"
+id = "PASTE_KV_ID_HERE"
