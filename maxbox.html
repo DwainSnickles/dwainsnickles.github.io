@@ -56,6 +56,10 @@
     aspect-ratio: 16 / 9;
     background: #050911;
   }
+  /* Help & Support card: let the columns shrink on phone widths. */
+  #help-support .grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  }
 </style>
 </head>
 <body>
