@@ -112,6 +112,32 @@
   .status.ok { color: #a5d6a7; }
   .status.warn { color: #ffcc80; }
 
+  .fallback {
+    margin: 0 0 4px;
+    padding: 16px 16px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #101728;
+    font-size: 14px;
+  }
+  .fallback p { margin: 0 0 12px; color: var(--muted); }
+  .fallback a, .fallback button {
+    display: inline-block;
+    width: auto;
+    min-height: 46px;
+    margin: 0 8px 8px 0;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .fallback a { background: var(--accent); color: #04121f; }
+  .fallback button { background: #37474f; color: #fff; border: 1px solid var(--line); }
+  .fallback a:hover, .fallback button:hover { filter: brightness(1.1); }
+
   footer {
     margin-top: 26px;
     padding-top: 18px;
@@ -154,6 +180,13 @@
 
       <button id="sendBtn" type="submit">Send feedback</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <!-- Shows when the email service cannot send: give the same text another way out. -->
+      <div id="fallback" class="fallback hidden">
+        <p>Use your own email app instead. It opens with the address, subject and your message already filled in.</p>
+        <a id="mailtoLink" href="#">Open in your email app</a>
+        <button id="copyBtn" type="button">Copy the message</button>
+      </div>
     </form>
   </div>
 
@@ -169,11 +202,34 @@
   // FormSubmit sends the form to the help desk inbox. No account for the sender.
   const ENDPOINT = "https://formsubmit.co/ajax/dwainsnickles@hotmail.com";
 
+  const TO = "dwainsnickles@hotmail.com";
+
   const form = document.getElementById("feedbackForm");
   const formBox = document.getElementById("formBox");
   const thanks = document.getElementById("thanks");
   const status = document.getElementById("status");
   const sendBtn = document.getElementById("sendBtn");
+  const fallback = document.getElementById("fallback");
+  const mailtoLink = document.getElementById("mailtoLink");
+  const copyBtn = document.getElementById("copyBtn");
+  let plainText = "";
+
+  function mailtoFor(name, email, topic, message) {
+    const subject = "MaxBox feedback: " + topic;
+    let body = message + "\n\n";
+    if (name) body += "Name: " + name + "\n";
+    if (email) body += "Email: " + email + "\n";
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(plainText);
+      setStatus("Message copied. Paste it into an email to " + TO + ".", "ok");
+    } catch (err) {
+      setStatus("Copy did not work. Select the text in the message box and copy it by hand.", "warn");
+    }
+  });
 
   function setStatus(text, kind) {
     status.textContent = text;
@@ -225,7 +281,17 @@
       thanks.classList.remove("hidden");
       window.scrollTo(0, 0);
     } catch (err) {
-      setStatus("Your feedback did not go through. Check the connection and try again.", "warn");
+      const said = err && err.message && err.message !== "send failed" ? String(err.message).slice(0, 160) : "";
+      setStatus(
+        "Your feedback did not go through." +
+          (said ? " The form service said: " + said : " Check the connection and try again.") +
+          " You can still send it with your email app below.",
+        "warn"
+      );
+      plainText = "MaxBox feedback: " + topic + "\n\n" + message + "\n\n" +
+        (name ? "Name: " + name + "\n" : "") + (email ? "Email: " + email + "\n" : "");
+      mailtoLink.href = mailtoFor(name, email, topic, message);
+      fallback.classList.remove("hidden");
       sendBtn.disabled = false;
     }
   });
