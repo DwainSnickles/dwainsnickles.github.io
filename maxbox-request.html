@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MaxBox HelpDesk — Request a download</title>
+<title>MaxBox HelpDesk — Request a Download</title>
 <meta name="description" content="Request a MaxBox HelpDesk download. The help desk reviews each request and replies by email.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#04060c">
@@ -35,7 +35,7 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 36px 34px 28px;
+    padding: 36px 34px 30px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
   }
   .eyebrow {
@@ -47,9 +47,21 @@
     margin: 0 0 10px;
   }
   h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
-  .lead { color: var(--muted); margin: 0 0 22px; }
-  .steps { margin: 0 0 24px; padding-left: 22px; }
-  .steps li { margin: 0 0 10px; }
+  h2 { font-size: 18px; line-height: 1.3; margin: 26px 0 10px; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+  .steps { margin: 0 0 18px; padding-left: 22px; }
+  .steps li { margin: 0 0 8px; }
+  .note {
+    margin: 0 0 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #101728;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .note strong { color: var(--text); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-block;
@@ -61,36 +73,35 @@
     text-decoration: none;
   }
   .btn.primary { background: var(--accent); color: #04121f; }
-  .btn.secondary { background: #37474f; color: #fff; border: 1px solid var(--line); }
   .btn:hover { filter: brightness(1.1); }
-  .hint { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
-  footer {
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .thanks { margin: 24px 0 0; font-weight: 600; }
 </style>
 </head>
 <body>
 <main>
   <p class="eyebrow">MaxBox HelpDesk</p>
-  <h1>Request a download</h1>
-  <p class="lead">MaxBox HelpDesk downloads are sent by hand after a short review. Tell us who you are and where we can send your temporary download link.</p>
+  <h1>Request a Download</h1>
+  <p class="lead">Interested in MaxBox HelpDesk? We're happy to hear from you!</p>
+  <p>MaxBox HelpDesk is a developing support and management tool designed for MaxBox owners. It includes features such as Favorites Backup &amp; Restore, device information, troubleshooting assistance, and more.</p>
 
+  <h2>How It Works</h2>
   <ol class="steps">
-    <li>Open the request form and choose <strong>Updates and downloads</strong>.</li>
-    <li>Include your name and email address in the message.</li>
-    <li>The help desk reviews the request and replies by email.</li>
+    <li>Complete the download request form.</li>
+    <li>Your request will be reviewed personally.</li>
+    <li>If approved, we'll email you a download link and installation instructions.</li>
   </ol>
 
+  <p class="note"><strong>Please note:</strong> Submitting a request does not automatically approve a download.</p>
+
+  <h2>Request Your Copy</h2>
   <div class="actions">
-    <a class="btn primary" href="maxbox-feedback.html">Open the request form</a>
-    <a class="btn secondary" href="maxbox.html">Back to MaxBox HelpDesk</a>
+    <a class="btn primary" href="maxbox-feedback.html">GO TO DOWNLOAD REQUEST FORM</a>
   </div>
-  <p class="hint">Requests are reviewed by hand. This page is not an automatic download.</p>
-  <footer>MaxBox HelpDesk · Requests go to dwainsnickles@hotmail.com</footer>
+
+  <h2>Privacy</h2>
+  <p>Your name and email address are used only to review your request and, if approved, send your download link. Your information will not be published.</p>
+
+  <p class="thanks">Thank you for your interest in MaxBox HelpDesk!</p>
 </main>
 </body>
 </html>
