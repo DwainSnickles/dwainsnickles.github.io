@@ -140,6 +140,25 @@
     });
   })).then(renderVideo);
 
+  /* Separate HelpDesk download request counter. It stays out of the video
+     panel and its total so the existing MaxBox counters do not change. */
+  var REQUEST_KEY = {
+    key: "maxbox-download-requests",
+    label: "MaxBox HelpDesk Download Requests",
+    href: "maxbox.html"
+  };
+
+  read(REQUEST_KEY.key).then(function (value) {
+    var box = document.getElementById("requestStats");
+    if (!box) return;
+    box.textContent = "";
+    box.appendChild(row({
+      label: REQUEST_KEY.label,
+      href: REQUEST_KEY.href,
+      value: value
+    }, typeof value === "number" ? value : 0));
+  });
+
   Promise.all([json("data/details.json"), json("data/repos.json")]).then(function (results) {
     var details = results[0];
     var index = results[1];

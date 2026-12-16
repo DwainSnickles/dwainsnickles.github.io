@@ -13,6 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  /* Keep the new request counter on its own full-width row with its full name. */
+  #requestStats { grid-template-columns: minmax(0, 1fr); }
+  #requestStats .stat__name a { white-space: normal; overflow: visible; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +56,13 @@
           <p class="small">Reading the counter…</p>
         </div>
         <p class="stat-total mono small" id="videoTotal">Reading the counter…</p>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.4rem">
+        <p class="panel__title">MaxBox HelpDesk · download requests</p>
+        <div class="stats" id="requestStats">
+          <p class="small">Reading the counter…</p>
+        </div>
       </div>
 
       <div class="panel">

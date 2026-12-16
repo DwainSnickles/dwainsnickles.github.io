@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxBox HelpDesk — Request a download</title>
+<meta name="description" content="Request a MaxBox HelpDesk download. The help desk reviews each request and replies by email.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #04060c;
+    --card: #0e1220;
+    --line: #1d2438;
+    --text: #e7ecf5;
+    --muted: #93a0b8;
+    --accent: #4fc3f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: radial-gradient(1200px 600px at 50% -10%, #101a33 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  }
+  main {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 36px 34px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .steps { margin: 0 0 24px; padding-left: 22px; }
+  .steps li { margin: 0 0 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn.primary { background: var(--accent); color: #04121f; }
+  .btn.secondary { background: #37474f; color: #fff; border: 1px solid var(--line); }
+  .btn:hover { filter: brightness(1.1); }
+  .hint { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
+  footer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">MaxBox HelpDesk</p>
+  <h1>Request a download</h1>
+  <p class="lead">MaxBox HelpDesk downloads are sent by hand after a short review. Tell us who you are and where we can send your temporary download link.</p>
+
+  <ol class="steps">
+    <li>Open the request form and choose <strong>Updates and downloads</strong>.</li>
+    <li>Include your name and email address in the message.</li>
+    <li>The help desk reviews the request and replies by email.</li>
+  </ol>
+
+  <div class="actions">
+    <a class="btn primary" href="maxbox-feedback.html">Open the request form</a>
+    <a class="btn secondary" href="maxbox.html">Back to MaxBox HelpDesk</a>
+  </div>
+  <p class="hint">Requests are reviewed by hand. This page is not an automatic download.</p>
+  <footer>MaxBox HelpDesk · Requests go to dwainsnickles@hotmail.com</footer>
+</main>
+</body>
+</html>

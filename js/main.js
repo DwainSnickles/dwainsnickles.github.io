@@ -67,6 +67,22 @@
       .catch(function () { /* decoration only: a lost count must not block the download */ });
   });
 
+  /* ---------- MaxBox HelpDesk download request clicks ----------
+     Only the HelpDesk download buttons carry data-maxbox-request. A click
+     increments the separate maxbox-download-requests key; ordinary page
+     visits do not increment it. Local test clicks stay uncounted. */
+  document.addEventListener("click", function (event) {
+    if (!window.fetch) return;
+    var link = event.target && event.target.closest
+      ? event.target.closest("a[data-maxbox-request]")
+      : null;
+    if (!link) return;
+    var requestHost = window.location.hostname;
+    if (/^(localhost|127\\.0\\.0\\.1|::1)$/.test(requestHost)) return;
+    window.fetch("https://abacus.jasoncameron.dev/hit/dwainsnickles.github.io/maxbox-download-requests", { mode: "cors", keepalive: true })
+      .catch(function () { /* decoration only: a lost count must not block the request page */ });
+  });
+
   /* ---------- mobile nav ---------- */
   var nav = document.getElementById("nav");
   var navLinks = document.getElementById("navLinks");
