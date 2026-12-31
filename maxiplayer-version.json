@@ -1,0 +1,11 @@
+{
+  "package": "com.maxiplayer.tv",
+  "version": "0.4.0",
+  "code": 69,
+  "built": "2026-12-31 22:51 UTC",
+  "apk": "MaxiPlayer.apk",
+  "apkBytes": 9724067,
+  "apkSha256": "96b0d4245aaf669e437b5317ef7282d2ae44a9366daaa7987eaa1d4c3711d850",
+  "signingCertSha256": "000be72062522a4af914a0b14224a059f1e52c7ecc05fd9f58ccdeb83fa3cb64",
+  "sourceCommit": "7d25f9df4d4d794ad8b482e23a1cc1dcda7e6981"
+}
